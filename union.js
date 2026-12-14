@@ -405,6 +405,7 @@ window.unionShots = {
     video.src = root + 'clips/' + id + (small(panelSize(innerWidth, innerHeight)) ? '-small' : '') + '.mp4';
     const load = file => { const image = new Image(); image.decoding = 'async'; image.src = root + file; image.decode?.().catch(() => {}); return image; };
     const name = new Image(); name.src = 'data:image/svg+xml,' + encodeURIComponent(cast[id].mark.svg);
+    pace();
     const media = queued = { id, video, name, gaze: load('characters/gaze.webp'), face: load('characters/' + id + '.webp'), street: load('assets/street.webp') };
     // Paint what the canvas will need while the visitor is still choosing, so the hit lands clean.
     const warm = () => { if (queued === media) outfit(media, innerWidth, innerHeight); };
@@ -533,6 +534,21 @@ window.unionShots = {
       budget = kept >= FLOOR ? kept : (innerWidth * innerHeight <= 600000 ? 3000000 : 2200000);
     }
     return budget;
+  }
+  // How often this screen hands out frames when little is going on. A phone saving power gives
+  // 30 a second however light the work is, and that must not be read as struggling.
+  let cadence = 0, pacing = false;
+  function pace() {
+    if (pacing) return;
+    pacing = true;
+    const gaps = [];
+    let last = 0;
+    requestAnimationFrame(function step(now) {
+      if (last) gaps.push(now - last);
+      last = now;
+      if (gaps.length < 24) requestAnimationFrame(step);
+      else cadence = gaps.sort((a, b) => a - b)[6]; // a quick one, so a busy moment does not count
+    });
   }
   function tighten(by) {
     budget = max(FLOOR, round(allowance() * by));
@@ -922,7 +938,8 @@ window.unionShots = {
         if (beat !== beatNow) {
           if (paces.length > 8 && eased < 2 && !document.hidden) {
             const typical = paces.slice(3).sort((a, b) => a - b)[(paces.length - 3) >> 1];
-            if (typical > 24 && allowance() > FLOOR) { tighten(typical > 34 ? .5 : .7); eased++; st.measure(); }
+            const fair = max(24, (cadence || 16.7) * 1.45);
+            if (typical > fair && allowance() > FLOOR) { tighten(typical > fair * 1.4 ? .5 : .7); eased++; st.measure(); }
           }
           beatNow = beat; paces = [];
         } else paces.push(gap);
@@ -942,7 +959,8 @@ window.unionShots = {
             else { stalledFor += dt; if (stalledFor > 900) clipFailed = true; }
           } else {
             t += dt;
-            if (clipFailed && t >= T.act && t < T.card) t = T.card - 160;
+            // no clip: go straight to the slash and the title card, once, and keep the clock running
+            if (clipFailed && t >= T.act && t < T.card) t = max(t, T.card - 160);
           }
           if (t >= T.card && clipStarted) { video.pause(); vt = 2.3; }
         }
