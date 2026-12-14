@@ -1,4 +1,4 @@
-window.unionCast={"julez":{"name":"Julez","booking":"Jules","n":"01","role":"Barber","colour":"#cf0629","d":-1,"quote":{"text":"Absolutely brilliant barbers and awesome guys, would highly recommend.","who":"Alvin"}},"jamel":{"name":"Jamel","booking":"Jamel","n":"02","role":"Owner and barber","colour":"#e31132","d":1,"quote":{"text":"Best barber in Leeds","who":"Myles"}},"rem":{"name":"Rem","booking":"Remy","n":"03","role":"Barber","colour":"#384864","d":1,"quote":{"text":"Remy is genuinely top drawer. Man does not miss","who":"Finlay"}}};window.unionHours=[{"days":["Monday","Tuesday","Wednesday","Thursday"],"opens":"10:00","closes":"18:00"},{"days":["Friday"],"opens":"10:00","closes":"21:00"},{"days":["Saturday"],"opens":"11:00","closes":"16:00"},{"days":["Sunday"],"closed":true}];
+window.unionCast={"julez":{"name":"Julez","booking":"Jules","n":"01","role":"Barber","colour":"#cf0629","d":-1,"mark":{"w":410,"svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"2460\" height=\"600\" viewBox=\"0 0 410 100\" fill=\"#f5f3ef\" fill-rule=\"evenodd\"><defs><mask id=\"cut2\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><path d=\"M0 84L410 33L0 89Z\"/></mask></defs><g mask=\"url(#cut2)\"><g transform=\"translate(33) skewX(-17)\"><path transform=\"translate(0)\" d=\"M42 0H70V84L54 100H11L0 89V59H26V77H42Z\"/><path transform=\"translate(75)\" d=\"M0 0H28V76H50V0H78V86L64 100H13L0 87Z\"/><path transform=\"translate(158)\" d=\"M0 0H28V76H69L59 100H0Z\"/><path transform=\"translate(227)\" d=\"M0 0H72L63 23H28V38H61V60H28V77H70L62 100H0Z\"/><path transform=\"translate(301)\" d=\"M0 0H75V20L34 77H76L69 100H-3V80L38 23H0Z\"/></g></g></svg>"},"quote":{"text":"Absolutely brilliant barbers and awesome guys, would highly recommend.","who":"Alvin"}},"jamel":{"name":"Jamel","booking":"Jamel","n":"02","role":"Owner and barber","colour":"#e31132","d":1,"mark":{"w":441,"svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"2646\" height=\"600\" viewBox=\"0 0 441 100\" fill=\"#f5f3ef\" fill-rule=\"evenodd\"><defs><mask id=\"cut4\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><path d=\"M0 84L441 33L0 89Z\"/></mask></defs><g mask=\"url(#cut4)\"><g transform=\"translate(33) skewX(-17)\"><path transform=\"translate(0)\" d=\"M42 0H70V84L54 100H11L0 89V59H26V77H42Z\"/><path transform=\"translate(75)\" d=\"M0 100L23 0H62L84 100H55L52 83H31L28 100ZM34 61H49L41 19Z\"/><path transform=\"translate(162)\" d=\"M0 100V0H34L51 49L68 0H101V100H75V41L58 91H42L26 42V100Z\"/><path transform=\"translate(268)\" d=\"M0 0H72L63 23H28V38H61V60H28V77H70L62 100H0Z\"/><path transform=\"translate(342)\" d=\"M0 0H28V76H69L59 100H0Z\"/></g></g></svg>"},"quote":{"text":"Best barber in Leeds","who":"Myles"}},"rem":{"name":"Rem","booking":"Remy","n":"03","role":"Barber","colour":"#384864","d":1,"mark":{"w":296,"svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1776\" height=\"600\" viewBox=\"0 0 296 100\" fill=\"#f5f3ef\" fill-rule=\"evenodd\"><defs><mask id=\"cut6\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><path d=\"M0 84L296 33L0 89Z\"/></mask></defs><g mask=\"url(#cut6)\"><g transform=\"translate(33) skewX(-17)\"><path transform=\"translate(0)\" d=\"M0 0H64L77 13V49L64 62L82 100H51L36 66H28V100H0ZM28 23V44H49V23Z\"/><path transform=\"translate(86)\" d=\"M0 0H72L63 23H28V38H61V60H28V77H70L62 100H0Z\"/><path transform=\"translate(160)\" d=\"M0 100V0H34L51 49L68 0H101V100H75V41L58 91H42L26 42V100Z\"/></g></g></svg>"},"quote":{"text":"Remy is genuinely top drawer. Man does not miss","who":"Finlay"}}};window.unionHours=[{"days":["Monday","Tuesday","Wednesday","Thursday"],"opens":"10:00","closes":"18:00"},{"days":["Friday"],"opens":"10:00","closes":"21:00"},{"days":["Saturday"],"opens":"11:00","closes":"16:00"},{"days":["Sunday"],"closed":true}];
 /* js/shots.js */
 // Character direction, palette and shot durations in seconds.
 window.unionShots = {
@@ -404,8 +404,12 @@ window.unionShots = {
     video.setAttribute('playsinline', ''); video.setAttribute('aria-hidden', 'true');
     video.src = root + 'clips/' + id + (small(panelSize(innerWidth, innerHeight)) ? '-small' : '') + '.mp4';
     const load = file => { const image = new Image(); image.decoding = 'async'; image.src = root + file; image.decode?.().catch(() => {}); return image; };
-    queued = { id, video, gaze: load('characters/gaze.webp'), face: load('characters/' + id + '.webp'), street: load('assets/street.webp') };
-    return queued;
+    const name = new Image(); name.src = 'data:image/svg+xml,' + encodeURIComponent(cast[id].mark.svg);
+    const media = queued = { id, video, name, gaze: load('characters/gaze.webp'), face: load('characters/' + id + '.webp'), street: load('assets/street.webp') };
+    // Paint what the canvas will need while the visitor is still choosing, so the hit lands clean.
+    const warm = () => { if (queued === media) outfit(media, innerWidth, innerHeight); };
+    for (const image of [media.street, media.face, media.name]) { if (ready(image)) warm(); else image.addEventListener('load', warm, { once: true }); }
+    return media;
   }
 
   // ---------- sound: synthesised, only if the visitor switched it on ----------
@@ -441,41 +445,65 @@ window.unionShots = {
   const buzz = pattern => { try { navigator.vibrate?.(pattern); } catch { /* not available */ } };
 
   // ---------- drawn effects ----------
+  // Speed lines, streaks and sparks are stamped from small pre-drawn shapes. A stamp costs a
+  // browser almost nothing; filling a fresh triangle for each one costs a slow phone or laptop
+  // most of a frame.
+  const stamps = new Map();
+  function shape(kind, colour, wide, tall, points) {
+    const key = kind + colour;
+    let c = stamps.get(key);
+    if (!c) {
+      c = document.createElement('canvas'); c.width = wide; c.height = tall;
+      const x = c.getContext('2d');
+      x.fillStyle = colour; x.beginPath();
+      points.forEach(([px, py], i) => x[i ? 'lineTo' : 'moveTo'](px * wide, py * tall));
+      x.fill();
+      stamps.set(key, c);
+    }
+    return c;
+  }
+  const wedge = colour => shape('w', colour, 256, 48, [[0, .5], [1, .02], [1, .98]]);   // point on the left
+  const sliver = colour => shape('s', colour, 192, 16, [[1, .3], [0, 1], [.7, 0]]);      // point on the right
   function rays(g, w, h, t, x, y, amount, colour, dark) {
     if (amount < .01) return;
-    g.save(); g.translate(x, y);
+    const lit = wedge(colour), shade = wedge(dark);
     for (let i = 0; i < 64; i++) {
-      const a = i * 2.4, dx = cos(a) * w, dy = sin(a) * h;
+      const a = i * 2.4, dx = cos(a) * w, dy = sin(a) * h, len = hypot(dx, dy);
       const r = .2 + .38 * frac(i * .661 + t * (.7 + frac(i * .795))) + .2 * (1 - amount);
-      const thick = .002 + .018 * frac(i * .7001);
-      g.fillStyle = i % 5 ? dark : colour; g.globalAlpha = (i % 3 ? .55 : .85) * amount;
-      g.beginPath(); g.moveTo(dx * r, dy * r); g.lineTo(dx + dy * thick, dy - dx * thick); g.lineTo(dx - dy * thick, dy + dx * thick); g.fill();
+      const half = (.002 + .018 * frac(i * .7001)) * len;
+      g.save(); g.translate(x + dx * r, y + dy * r); g.rotate(Math.atan2(dy, dx));
+      g.globalAlpha = (i % 3 ? .55 : .85) * amount;
+      g.drawImage(i % 5 ? shade : lit, 0, -half, len * (1 - r), half * 2);
+      g.restore();
     }
-    g.restore(); g.globalAlpha = 1;
   }
   function streaks(g, w, h, t, d, amount) {
     if (amount < .01) return;
+    const pale = sliver('#fff9ec'), hot = sliver(red);
     g.save(); g.translate(w * .5, h * .5); g.rotate(-.135 * d); g.scale(d, 1);
     for (let i = 0; i < 28; i++) {
       const rate = frac(i * .381966), j = frac(i * .6753 + .21);
       const x = (frac(t * (.65 + rate * .8) + i * .2953) * 2.32 - 1.23) * w, y = (j - .5) * h * 1.3;
       const len = (.09 + .53 * rate * rate) * max(w, h * .6);
-      g.fillStyle = i % 4 ? '#fff9ec' : red; g.globalAlpha = amount * (.25 + .6 * rate);
-      g.beginPath(); g.moveTo(x, y); g.lineTo(x - len, y + (.8 + rate * 2.6)); g.lineTo(x - len * .3, y - .7); g.fill();
+      g.globalAlpha = amount * (.25 + .6 * rate);
+      g.drawImage(i % 4 ? pale : hot, x - len, y - .7, len, 1.5 + rate * 2.6);
     }
-    g.restore(); g.globalAlpha = 1;
+    g.restore();
   }
   function sparks(g, w, h, t, colour, d, level) {
     if (level < .01) return;
-    const unit = min(w, h) / 400;
+    const unit = min(w, h) / 400, own = wedge(colour), hot = wedge(red);
     for (let i = 0; i < 34; i++) {
       const depth = frac(i * .68146), p = frac(i * .4399 + t * (.12 + .25 * depth));
       const x = w * frac(i * .7823 + p * .27 * d + .031 * sin(t + i)), y = (1 - p) * h;
       const n = (.7 + 3 * depth * depth) * unit;
-      g.fillStyle = i % 3 ? red : colour; g.globalAlpha = sin(PI * p) * (.5 + .45 * depth) * level;
-      g.beginPath(); g.moveTo(x, y); g.lineTo(x + n, y + 2 * n); g.lineTo(x + n * (d * 2 + cos(t * 3 + i)), y - n * 2.5); g.fill();
+      // a shard: its tip leans the way the barber faces, its foot sits below
+      const tx = x + n * (d * 2 + cos(t * 3 + i)), ty = y - n * 2.5, fx = x + n * .5 - tx, fy = y + n - ty;
+      g.save(); g.translate(tx, ty); g.rotate(Math.atan2(fy, fx));
+      g.globalAlpha = sin(PI * p) * (.5 + .45 * depth) * level;
+      g.drawImage(i % 3 ? hot : own, 0, -n * .62, hypot(fx, fy), n * 1.24);
+      g.restore();
     }
-    g.globalAlpha = 1;
   }
   function flare(g, x, y, r, angle, colour) {
     if (r < 1) return;
@@ -489,6 +517,27 @@ window.unionShots = {
   }
 
   // ---------- the stage ----------
+  // One opaque canvas carries everything large: the street, the ghost lettering, the hit,
+  // the name slabs, the eyes, the blade and the frame behind the drawn shots. Only the clip,
+  // the portrait and the lettering that must stay razor sharp are page elements, so a screen
+  // of any size has a single full layer to draw.
+  // Canvas pixels. Phones get their full sharpness; big windows start lower because a laptop's
+  // built-in graphics has four times the screen to fill. If a device still cannot keep up, the
+  // budget steps down at the next cut and stays down for the visit.
+  const FLOOR = 900000;
+  let budget = 0;
+  function allowance() {
+    if (!budget) {
+      let kept = 0;
+      try { kept = +sessionStorage.getItem('union-budget') || 0; } catch { /* private mode */ }
+      budget = kept >= FLOOR ? kept : (innerWidth * innerHeight <= 600000 ? 3000000 : 2200000);
+    }
+    return budget;
+  }
+  function tighten(by) {
+    budget = max(FLOOR, round(allowance() * by));
+    try { sessionStorage.setItem('union-budget', budget); } catch { /* private mode */ }
+  }
   function build(id) {
     const who = cast[id], part = films[id];
     const name = '<img src="' + root + 'brand/' + id + '.svg" alt="">';
@@ -498,42 +547,42 @@ window.unionShots = {
     el.style.setProperty('--tone', part.colour);
     el.innerHTML =
       '<div class="show-all">' +
-        '<canvas class="show-bg"></canvas>' +
-        '<div class="show-rows"><div>' + name.repeat(5) + '</div><div>' + name.repeat(5) + '</div></div>' +
         '<canvas class="show-fx"></canvas>' +
-        '<div class="show-shadow"></div>' +
-        '<div class="show-panel"><div class="show-cel"></div></div>' +
-        '<div class="show-fade"></div>' +
+        '<div class="show-reel"></div>' +
         '<img class="show-hero" alt="" src="' + root + 'characters/' + id + '.webp">' +
         '<div class="show-plate"><b>' + who.n + '</b>' + name + '<span>' + who.role + '</span></div>' +
         '<div class="show-title"><i></i>' + name + '<span><b>' + who.role + '</b> Union Barbers, Hyde Park, Leeds</span>' +
           (who.quote ? '<q>“' + esc(who.quote.text) + '”<cite>' + esc(who.quote.who) + ', Booksy review</cite></q>' : '') + '</div>' +
-        '<div class="show-hud"><img src="' + root + 'brand/union.svg" alt=""><span>No. ' + who.n + '</span></div>' +
-        '<div class="show-bands">' + [0, 1, 2].map(i => '<div class="band band-' + i + '"><div class="band-run">' + name.repeat(7) + '</div></div>').join('') + '</div>' +
+        '<div class="show-hud"><img src="' + root + 'brand/union.svg" alt=""></div>' +
         '<div class="show-slash"><i></i></div>' +
         '<div class="show-flash"></div>' +
       '</div>';
     return el;
   }
+  // A picture drawn once at the size it is needed, optionally filled with one colour.
+  function stamp(image, height, ratio, colour) {
+    const c = document.createElement('canvas');
+    c.height = max(2, round(height)); c.width = max(2, round(height * ratio));
+    const x = c.getContext('2d');
+    x.drawImage(image, 0, 0, c.width, c.height);
+    if (colour) { x.globalCompositeOperation = 'source-in'; x.fillStyle = colour; x.fillRect(0, 0, c.width, c.height); }
+    return c;
+  }
+  const ready = image => image.complete && image.naturalWidth > 0;
 
-  function stage(host, id, media) {
-    const part = films[id], who = cast[id], d = who.d;
-    const el = build(id);
-    const q = s => el.querySelector(s);
-    const all = q('.show-all'), bg = q('.show-bg'), rows = q('.show-rows'), fx = q('.show-fx'), shadow = q('.show-shadow');
-    const panel = q('.show-panel'), cel = q('.show-cel'), fade = q('.show-fade'), hero = q('.show-hero'), plate = q('.show-plate');
-    const title = q('.show-title'), hud = q('.show-hud'), bands = q('.show-bands'), slash = q('.show-slash'), flash = q('.show-flash');
-    const rowEls = [...rows.children], bandEls = [...bands.children], runs = bandEls.map(b => b.firstChild);
-    cel.append(media.video);
-    host.append(el);
-    const g = fx.getContext('2d');
-    let w = 0, h = 0, P = 0, px = 1, diag = 0, phone = 1, titleY = 0;
-    // The tinted street, the vignette and the dot screen are painted once, so moving it costs nothing.
-    function backdrop() {
-      const image = media.street;
-      if (!w || !image.complete || !image.naturalWidth) return;
-      const scale = min(px, 1.5), W = round(w * 1.1 * scale), H = round(h * 1.1 * scale), c = bg.getContext('2d');
-      bg.width = W; bg.height = H;
+  // The pictures the canvas stamps, made once per barber and screen: the tinted street with its
+  // vignette and dot screen, the barber as a solid black shape, and the name at two sizes.
+  function outfit(media, w, h) {
+    if (!w || !h) return {};
+    let kit = media.kit;
+    if (!kit || kit.w !== w || abs(kit.h - h) > h * .08) kit = media.kit = { w, h };
+    const part = films[media.id], ratio = cast[media.id].mark.w / 100;
+    const px = min(devicePixelRatio || 1, 3, Math.sqrt(allowance() / (w * h)));
+    if (!kit.street && ready(media.street)) {
+      const image = media.street, scale = min(px, 1.5), W = round(w * 1.1 * scale), H = round(h * 1.1 * scale);
+      const street = document.createElement('canvas');
+      street.width = W; street.height = H;
+      const c = street.getContext('2d', { alpha: false });
       c.fillStyle = part.colour; c.fillRect(0, 0, W, H);
       c.globalCompositeOperation = 'multiply';
       const fit = max(W / image.naturalWidth, H / image.naturalHeight), iw = image.naturalWidth * fit, ih = image.naturalHeight * fit;
@@ -546,28 +595,94 @@ window.unionShots = {
       tile.width = tile.height = n;
       tc.fillStyle = '#0000006e'; tc.beginPath(); tc.arc(n / 2, n / 2, n * .23, 0, PI * 2); tc.fill();
       c.fillStyle = c.createPattern(tile, 'repeat'); c.fillRect(0, 0, W, H);
+      kit.street = street;
     }
-    if (!media.street.complete) media.street.addEventListener('load', backdrop, { once: true });
+    if (!kit.cut && ready(media.face)) kit.cut = stamp(media.face, media.face.naturalHeight, media.face.naturalWidth / media.face.naturalHeight, '#000');
+    if (!kit.rowName && ready(media.name)) {
+      const band = hypot(w, h) * 1.06 / 3 * .62 * px;
+      kit.rowName = stamp(media.name, h * .15 * px, ratio);
+      kit.bandLight = stamp(media.name, band, ratio);
+      kit.bandDark = stamp(media.name, band, ratio, '#000');
+    }
+    return kit;
+  }
+
+  function stage(host, id, media) {
+    const part = films[id], who = cast[id], d = who.d, ratio = who.mark.w / 100;
+    const el = build(id);
+    const q = s => el.querySelector(s);
+    const all = q('.show-all'), fx = q('.show-fx'), hero = q('.show-hero'), plate = q('.show-plate'), video = media.video;
+    const title = q('.show-title'), hud = q('.show-hud'), slash = q('.show-slash'), flash = q('.show-flash');
+    q('.show-reel').append(video);
+    host.append(el);
+    const g = fx.getContext('2d', { alpha: false });
+    let w = 0, h = 0, P = 0, px = 1, diag = 0, phone = 1, titleY = 0;
+    let kit = {};
+    const layer = document.createElement('canvas'), lg = layer.getContext('2d');
+    let layerKey = '', dim = null, dimFor = '', dimFrom = null, dots = null;
+
+    // The street as one beat needs it: dimmed to that beat's level, and on the title card with
+    // the dark foot the lettering sits on. Made at the cut, then drawn as a single opaque picture.
+    function dress(beat, level) {
+      const street = kit.street;
+      if (!street) return false;
+      if (dimFor === beat && dimFrom === street) return true;
+      dimFor = beat; dimFrom = street;
+      if (!dim) dim = document.createElement('canvas');
+      if (dim.width !== street.width || dim.height !== street.height) { dim.width = street.width; dim.height = street.height; }
+      const c = dim.getContext('2d', { alpha: false }), W = dim.width, H = dim.height;
+      c.globalAlpha = 1; c.drawImage(street, 0, 0);
+      if (level < 1) { c.globalAlpha = 1 - level; c.fillStyle = ink; c.fillRect(0, 0, W, H); c.globalAlpha = 1; }
+      if (beat === 'card') {
+        const foot = c.createLinearGradient(0, H * .386, 0, H * .906);
+        foot.addColorStop(0, '#09090e00'); foot.addColorStop(.44, '#09090ecc'); foot.addColorStop(.86, '#09090e');
+        c.fillStyle = foot; c.fillRect(0, H * .386, W, H);
+      }
+      return true;
+    }
     function measure() {
       w = el.clientWidth; h = el.clientHeight;
       if (!w || !h) return;
       phone = w / h < .94 ? 1 : 0;
       P = panelSize(w, h); diag = hypot(w, h);
-      px = min(devicePixelRatio || 1, 3, Math.sqrt(2200000 / (w * h)));
-      fx.width = round(w * px); fx.height = round(h * px);
-      bands.style.width = bands.style.height = diag * 1.06 + 'px';
-      bands.style.left = (w - diag * 1.06) / 2 + 'px'; bands.style.top = (h - diag * 1.06) / 2 + 'px';
+      px = min(devicePixelRatio || 1, 3, Math.sqrt(allowance() / (w * h)));
+      fx.width = layer.width = round(w * px); fx.height = layer.height = round(h * px); layerKey = '';
       slash.style.width = diag * 1.3 + 'px'; slash.style.left = (w - diag * 1.3) / 2 + 'px';
       el.style.setProperty('--p', P + 'px');
       // the title card never runs off the bottom of a short screen
       titleY = min(h * (phone ? .615 : .57), h * .94 - title.offsetHeight);
-      backdrop();
+      const tile = document.createElement('canvas'), tc = tile.getContext('2d');
+      tile.width = tile.height = 5;
+      tc.fillStyle = ink; tc.beginPath(); tc.arc(2.5, 2.5, 1.1, 0, PI * 2); tc.fill();
+      dots = g.createPattern(tile, 'repeat');
+      kit = outfit(media, w, h);
     }
     measure();
+    for (const image of [media.street, media.face, media.name]) {
+      if (!ready(image)) image.addEventListener('load', () => { kit = outfit(media, w, h); }, { once: true });
+    }
     { const name = title.querySelector('img'); if (name && !name.complete) name.addEventListener('load', measure, { once: true }); }
-    const last = new Map();
-    const set = (node, prop, value) => { const key = node.className + prop; if (last.get(key) !== value) { last.set(key, value); node.style[prop] = value; } };
+    // Styles are written only when they change. The record is kept per element.
+    const last = new WeakMap();
+    const set = (node, prop, value) => {
+      let seen = last.get(node);
+      if (!seen) last.set(node, seen = {});
+      if (seen[prop] !== value) { seen[prop] = value; node.style[prop] = value; }
+    };
     const show = (node, on) => set(node, 'visibility', on ? 'visible' : 'hidden');
+    const slabs = [part.colour, bone, '#101117'];
+    // The eyes and the blade are drawings, so like the clip they are held for two frames:
+    // redrawn twelve times a second and stamped in between.
+    function held(key, draw, top = 0, foot = 1) {
+      const y = round(top * layer.height), n = round((foot - top) * layer.height);
+      if (key !== layerKey) {
+        layerKey = key;
+        lg.setTransform(1, 0, 0, 1, 0, 0); lg.clearRect(0, y, layer.width, n);
+        lg.setTransform(px, 0, 0, px, 0, 0);
+        draw(lg);
+      }
+      g.drawImage(layer, 0, y, layer.width, n, 0, y / px, w, n / px);
+    }
 
     // One frame of the whole sequence at time t. vt is the clip's own time in seconds.
     function frame(t, vt) {
@@ -576,73 +691,62 @@ window.unionShots = {
       const sec = t / 1000, k = twos(t);
       const jit = (n, amp) => (frac(sin(k * 12.9898 + n * 78.233) * 43758.5453) - .5) * 2 * amp;
       if (el.dataset.beat !== beat) el.dataset.beat = beat;
+      const panelOn = beat === 'act' || beat === 'fin';
 
       // flash frames
-      let fl = 0, flc = '#fff';
-      for (const [at, len, c] of [[0, 70, '#fff'], [T.eyes + 150, 130, '#fff'], [T.steel, 150, '#fff'], [T.act - 10, 170, '#fff'], [T.fin - 10, 150, '#fff'], [T.card - 30, 260, '#fff']]) {
-        if (t >= at && t < at + len) { fl = max(fl, 1 - ((t - at) / len) ** 2); flc = c; }
+      let fl = 0;
+      for (const [at, len] of [[0, 70], [T.eyes + 150, 130], [T.steel, 150], [T.act - 10, 170], [T.fin - 10, 150], [T.card - 30, 260]]) {
+        if (t >= at && t < at + len) fl = max(fl, 1 - ((t - at) / len) ** 2);
       }
-      set(flash, 'opacity', fl.toFixed(3)); set(flash, 'background', flc);
+      set(flash, 'opacity', fl.toFixed(3));
 
-      // the tinted street
-      const bgLevel = { impact: 0, bands: 0, eyes: .2, steel: .62, act: .3, fin: .42, card: 1 }[beat];
-      set(bg, 'opacity', String(bgLevel));
-      const drift = sec / 7.7, zoom = 1.2 - .1 * drift + (beat === 'card' ? .06 * (1 - out3(ramp(t, T.card, T.card + 700))) : 0);
-      set(bg, 'transform', 'translate3d(' + (d * (1.5 - 3 * drift)).toFixed(2) + '%,0,0) scale(' + zoom.toFixed(4) + ')');
-      set(all, 'background', beat === 'impact' ? (t < 190 ? part.colour : bone) : ink);
-
-      // portrait: a black silhouette on the hit, the full drawing on the title card
-      const heroOn = beat === 'impact' ? t > 55 : beat === 'card';
-      show(hero, heroOn);
-      if (beat === 'impact') {
-        const base = max(w * 1.75, h * .95), s = 1.08 - .08 * out3(ramp(t, 55, 360)), W = base * s;
-        set(hero, 'width', base.toFixed(1) + 'px');
-        set(hero, 'transform', 'translate3d(' + ((w - W) / 2 + d * w * .02 + jit(1, w * .012)).toFixed(1) + 'px,' + (h * .46 - W * 1.5 * .245 + jit(2, w * .012)).toFixed(1) + 'px,0) scale(' + s.toFixed(4) + ')');
-        set(hero, 'filter', 'brightness(0)');
-      } else if (beat === 'card') {
-        const p = out5(ramp(t, T.card, T.card + 420)), hold = ramp(t, T.card + 420, T.split);
-        const base = phone ? min(w * 1.22, h * .6) : min(h * .62, w * .5), s = 1.1 - .1 * p + .025 * hold, W = base * s;
-        const y = h * (phone ? .065 : .04) + (1 - p) * h * .16 - hold * h * .008;
-        set(hero, 'width', base.toFixed(1) + 'px');
-        set(hero, 'transform', 'translate3d(' + ((w - W) / 2 + d * w * .015).toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) scale(' + s.toFixed(4) + ')');
-        set(hero, 'filter', 'none');
-      }
-      show(fade, beat === 'card');
-
-      // name bands: three slabs cross the screen and cover it
-      const bandsOn = t >= T.bands - 20 && t < T.eyes + 340;
-      show(bands, bandsOn);
-      if (bandsOn) {
-        set(bands, 'transform', 'rotate(' + (-11 * d) + 'deg)');
-        bandEls.forEach((b, i) => {
-          const dir = (i % 2 ? -1 : 1) * d;
-          const enter = out5(ramp(t, T.bands + i * 70, T.bands + 300 + i * 70));
-          const exit = in3(ramp(t, T.eyes + (2 - i) * 50, T.eyes + 240 + (2 - i) * 50));
-          set(b, 'transform', 'translate3d(' + ((1 - enter) * dir * 104 - exit * dir * 104).toFixed(2) + '%,0,0)');
-          set(runs[i], 'transform', 'translate3d(' + (-28.5714 + dir * (sec * 26 % 14.2857)).toFixed(2) + '%,0,0)');
-        });
-      }
-
-      // effects canvas
+      // ---- the canvas, back to front ----
       g.setTransform(px, 0, 0, px, 0, 0);
-      g.clearRect(0, 0, w, h);
+      g.globalAlpha = 1;
+      // the tinted street, or flat colour for the hit
+      const level = { impact: 0, bands: 0, eyes: .2, steel: .62, act: .3, fin: .42, card: 1 }[beat];
+      if (level && dress(beat, level)) {
+        const drift = sec / 7.7, zoom = 1.2 - .1 * drift + (beat === 'card' ? .06 * (1 - out3(ramp(t, T.card, T.card + 700))) : 0);
+        const bw = w * 1.1 * zoom, bh = h * 1.1 * zoom;
+        g.drawImage(dim, w / 2 + d * (1.5 - 3 * drift) / 100 * w * 1.1 - bw / 2, (h - bh) / 2, bw, bh);
+      } else {
+        g.fillStyle = beat === 'impact' ? (t < 190 ? part.colour : bone) : ink;
+        g.fillRect(0, 0, w, h);
+      }
+
+      // ghost rows of the name drift behind the action
+      if ((panelOn || beat === 'eyes' || beat === 'steel') && kit.rowName) {
+        const nh = h * .15, nw = nh * ratio, period = nw + w * .07;
+        g.save(); g.translate(w / 2, h / 2); g.rotate(-8 * PI / 180); g.scale(1.25, 1.25); g.translate(-w / 2, -h / 2);
+        g.globalAlpha = .2;
+        for (let i = 0; i < 2; i++) {
+          const dir = (i ? -1 : 1) * d, y = i ? h * .73 : h * .07;
+          for (let x = (dir * frac(sec * .35) - 2) * period; x < w * 1.2; x += period) g.drawImage(kit.rowName, x, y, nw, nh);
+        }
+        g.restore(); g.globalAlpha = 1;
+      }
+
       if (beat === 'impact' && t > 55) {
         rays(g, w, h, k * .37, w * .5, h * .44, 1, t < 190 ? ink : part.colour, ink);
-      } else if (beat === 'eyes' || (beat === 'bands' && t > T.eyes - 60)) {
-        const u = ramp(t, T.eyes, T.steel);
-        streaks(g, w, h, sec, d, .5);
-        if (media.gaze.complete && media.gaze.naturalWidth) {
-          const zoom = 1 + .34 * phone;
-          g.save(); g.translate(w * .5, h * .49); g.scale(zoom, zoom); g.translate(-w * .5, -h * .49);
-          window.drawGaze(g, w, h, id, u, media.gaze);
-          g.restore();
+        if (kit.cut) {
+          const cut = kit.cut;
+          const W = (phone ? max(w * 1.75, h * .95) : max(w * .64, h * 1.3)) * (1.08 - .08 * out3(ramp(t, 55, 360)));
+          g.drawImage(cut, (w - W) / 2 + d * w * .02 + jit(1, w * .012), h * .46 - W * 1.5 * .245 + jit(2, w * .012), W, W * cut.height / cut.width);
         }
+      } else if (beat === 'eyes' || (beat === 'bands' && t > T.eyes - 60)) {
+        streaks(g, w, h, sec, d, .5);
+        if (ready(media.gaze)) held('gaze' + k, c => {
+          const zoom = 1 + .34 * phone;
+          c.save(); c.translate(w * .5, h * .49); c.scale(zoom, zoom); c.translate(-w * .5, -h * .49);
+          window.drawGaze(c, w, h, id, ramp(k * 83.34, T.eyes, T.steel), media.gaze);
+          c.restore();
+        }, phone ? .2 : 0, phone ? .8 : 1);
         sparks(g, w, h, sec, part.light, d, .6);
       } else if (beat === 'steel') {
         const u = ramp(t, T.steel, T.act);
         rays(g, w, h, sec, w * .5, h * .48, sin(u * PI), part.light, ink);
         streaks(g, w, h, sec, d, .45);
-        window.drawSteel(g, w, h, id, u);
+        held('steel' + k, c => window.drawSteel(c, w, h, id, ramp(k * 83.34, T.steel, T.act)));
         sparks(g, w, h, sec, part.light, d, 1);
         // a red slab crosses to hide the cut into the drawn shot
         if (u > .86) {
@@ -668,11 +772,8 @@ window.unionShots = {
         sparks(g, w, h, sec, part.light, d, 1);
       }
 
-      // the drawn shots: a tilted panel holding the clip
-      const panelOn = beat === 'act' || beat === 'fin';
-      const rowsOn = panelOn || beat === 'eyes' || beat === 'steel';
-      show(panel, panelOn); show(shadow, panelOn); show(rows, rowsOn); show(plate, panelOn);
-      if (rowsOn) rowEls.forEach((r, i) => set(r, 'transform', 'translate3d(' + (-20 + (i ? -1 : 1) * d * (sec * 7 % 20)).toFixed(2) + '%,0,0)'));
+      // the drawn shots: the clip sits in a tilted panel with a hard offset shadow
+      show(plate, panelOn);
       if (panelOn) {
         const fin = beat === 'fin';
         const enter = fin ? out5(ramp(t, T.fin, T.fin + 170)) : out5(ramp(t, T.act, T.act + 200));
@@ -681,13 +782,53 @@ window.unionShots = {
         const turn = (fin ? 2.4 : -3.2) * d;
         const shake = fin && lunge > .2 ? w * .006 : (enter < 1 ? w * .012 * (1 - enter) : 0);
         const cx = (w - P) / 2 + jit(3, shake), cy = h * (phone ? .42 : .47) - P / 2 + jit(4, shake);
-        const where = 'translate3d(' + cx.toFixed(1) + 'px,' + cy.toFixed(1) + 'px,0) rotate(' + turn + 'deg) scale(' + scale.toFixed(4) + ')';
-        set(panel, 'transform', where);
-        set(shadow, 'transform', 'translate3d(' + (cx + d * P * .03).toFixed(1) + 'px,' + (cy + P * .035).toFixed(1) + 'px,0) rotate(' + turn + 'deg) scale(' + scale.toFixed(4) + ')');
-        if (panel.dataset.cut !== beat) { panel.dataset.cut = beat; shadow.dataset.cut = beat; }
+        const slab = (x, y, colour) => {
+          g.save(); g.translate(x + P / 2, y + P / 2); g.rotate(turn * PI / 180); g.scale(scale, scale); g.translate(-P / 2, -P / 2);
+          g.fillStyle = colour; g.beginPath(); g.moveTo(P * .09, 0); g.lineTo(P, 0); g.lineTo(P * .91, P); g.lineTo(0, P); g.fill();
+          g.restore();
+        };
+        slab(cx + d * P * .03, cy + P * .035, fin ? '#fff' : red);
+        slab(cx, cy, ink);
+        // the clip plays inside the slanted window
+        g.save(); g.translate(cx + P / 2, cy + P / 2); g.rotate(turn * PI / 180); g.scale(scale, scale); g.translate(-P / 2, -P / 2);
+        g.beginPath(); g.moveTo(P * .1023, P * .013); g.lineTo(P * .985, P * .013); g.lineTo(P * .8977, P * .987); g.lineTo(P * .015, P * .987); g.closePath(); g.clip();
+        g.fillStyle = fin ? part.colour : '#f2eee6'; g.fillRect(0, 0, P, P);
+        if (video.readyState >= 2) { try { g.drawImage(video, 0, 0, P, P); } catch { /* not decodable yet */ } }
+        if (dots) { g.globalAlpha = .15; g.fillStyle = dots; g.beginPath(); g.moveTo(0, 0); g.lineTo(P * .56, 0); g.lineTo(0, P * .6); g.fill(); }
+        g.restore();
         // name plate slides under the panel
         const pIn = out5(ramp(t, T.act + 140, T.act + 430)), pOut = in3(ramp(t, T.card - 170, T.card - 20));
         set(plate, 'transform', 'translate3d(' + ((1 - pIn) * -d * w * 1.1 + pOut * d * w * 1.2).toFixed(1) + 'px,' + (h * (phone ? .42 : .47) + P * .485).toFixed(1) + 'px,0) rotate(-4deg)');
+      }
+
+      // name slabs: three cross the screen and cover it
+      if (t >= T.bands - 20 && t < T.eyes + 340) {
+        const S = diag * 1.06, bh = S / 3, nh = bh * .62, nw = nh * ratio, period = nw + P * .16;
+        g.save(); g.translate(w / 2, h / 2); g.rotate(-11 * d * PI / 180); g.translate(-S / 2, -S / 2);
+        for (let i = 0; i < 3; i++) {
+          const dir = (i % 2 ? -1 : 1) * d;
+          const enter = out5(ramp(t, T.bands + i * 70, T.bands + 300 + i * 70));
+          const exit = in3(ramp(t, T.eyes + (2 - i) * 50, T.eyes + 240 + (2 - i) * 50));
+          const x0 = (1 - enter - exit) * dir * 1.04 * S, y0 = i * bh - 1;
+          if (abs(x0) >= S) continue;
+          g.save(); g.beginPath(); g.rect(x0, y0, S, bh + 2); g.clip();
+          g.fillStyle = slabs[i]; g.fillRect(x0, y0, S, bh + 2);
+          const name = i === 1 ? kit.bandDark : kit.bandLight;
+          if (name) for (let x = x0 + (dir * frac(sec * 1.82) - 2) * period; x < x0 + S; x += period) g.drawImage(name, x, y0 + 1 + (bh - nh) / 2, nw, nh);
+          g.restore();
+        }
+        g.restore();
+      }
+
+      // ---- page elements ----
+      // the portrait on the title card
+      show(hero, beat === 'card');
+      if (beat === 'card') {
+        const p = out5(ramp(t, T.card, T.card + 420)), hold = ramp(t, T.card + 420, T.split);
+        const base = phone ? min(w * 1.22, h * .6) : min(h * .62, w * .5), s = 1.1 - .1 * p + .025 * hold, W = base * s;
+        const y = h * (phone ? .065 : .04) + (1 - p) * h * .16 - hold * h * .008;
+        set(hero, 'width', base.toFixed(1) + 'px');
+        set(hero, 'transform', 'translate3d(' + ((w - W) / 2 + d * w * .015).toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) scale(' + s.toFixed(4) + ')');
       }
 
       // the slash that ends the drawn shots
@@ -700,10 +841,10 @@ window.unionShots = {
 
       // title card
       const titleOn = beat === 'card';
-      show(title, titleOn); show(hud, beat === 'eyes' || beat === 'steel');
+      show(title, titleOn); show(hud, beat === 'steel' || (beat === 'eyes' && t > T.eyes + 300));
       if (titleOn) {
         const p = out5(ramp(t, T.card + 90, T.card + 330));
-        const s = 2.7 - 1.7 * p, a = ramp(t, T.card + 90, T.card + 170);
+        const s = 2.4 - 1.4 * p, a = ramp(t, T.card + 90, T.card + 170);
         const rumble = p < 1 ? 0 : max(0, 1 - ramp(t, T.card + 330, T.card + 560)) * w * .008;
         set(title, 'opacity', a.toFixed(3));
         set(title, 'transform', 'translate3d(' + jit(5, rumble).toFixed(1) + 'px,' + (titleY + jit(6, rumble)).toFixed(1) + 'px,0) rotate(-4deg) scale(' + s.toFixed(4) + ')');
@@ -718,10 +859,9 @@ window.unionShots = {
     function split() {
       const slope = tan(part.angle), centre = h * .44;
       const seam = '100% ' + ((centre + w * slope / 2) / h * 100).toFixed(2) + '%,0 ' + ((centre - w * slope / 2) / h * 100).toFixed(2) + '%';
+      media.video.remove();
       const lower = all.cloneNode(true);
-      for (const name of ['.show-bg', '.show-fx']) {
-        try { lower.querySelector(name).getContext('2d').drawImage(all.querySelector(name), 0, 0); } catch { /* blank is fine */ }
-      }
+      try { lower.querySelector('.show-fx').getContext('2d', { alpha: false }).drawImage(fx, 0, 0); } catch { /* blank is fine */ }
       el.append(lower);
       all.style.clipPath = 'polygon(0 0,100% 0,' + seam + ')';
       lower.style.clipPath = 'polygon(0 100%,100% 100%,' + seam + ')';
@@ -746,13 +886,15 @@ window.unionShots = {
       const sfx = kit(audio);
       const st = stage(host, id, media);
       host.classList.add('projecting');
+      st.frame(0, 0); // the first flash frame goes up with the tap
       let t = 0, lastNow = performance.now(), raf, done = false, clipStarted = false, stalledFor = 0, clipFailed = false, opened = false;
       const cues = [[0, 'hit'], [T.bands, 'band'], [T.bands + 90, 'band'], [T.bands + 180, 'band'], [T.eyes + 180, 'eyes'], [T.steel + 60, 'steel'], [T.act, 'cutTo'], [T.fin, 'cutTo'], [T.card - 150, 'strike'], [T.card + 90, 'slam'], [T.split, 'open']];
-      let cue = 0;
+      let cue = 0, beatNow = '', paces = [], eased = 0;
       // Start and pause inside the tap so phones allow playback later in the sequence.
       video.currentTime = 0;
       const unlock = video.play();
-      if (unlock) unlock.then(() => { if (!clipStarted) video.pause(); }).catch(() => {});
+      // It runs for a moment, unseen, so the decoder is awake when the drawn shots start.
+      if (unlock) unlock.then(() => setTimeout(() => { if (!clipStarted && !done) video.pause(); }, 260)).catch(() => {});
       video.addEventListener('error', () => { clipFailed = true; });
       const onResize = () => st.measure();
       addEventListener('resize', onResize);
@@ -773,7 +915,17 @@ window.unionShots = {
       signal?.addEventListener('abort', finish);
       function tick(now) {
         if (done) return;
-        const dt = min(110, now - lastNow); lastNow = now;
+        const gap = now - lastNow, dt = min(250, gap); lastNow = now;
+        // At each cut, look at how the last beat ran. A device that could not hold pace gets a
+        // lighter canvas from here on, at most twice.
+        const beat = st.el.dataset.beat;
+        if (beat !== beatNow) {
+          if (paces.length > 8 && eased < 2 && !document.hidden) {
+            const typical = paces.slice(3).sort((a, b) => a - b)[(paces.length - 3) >> 1];
+            if (typical > 24 && allowance() > FLOOR) { tighten(typical > 34 ? .5 : .7); eased++; st.measure(); }
+          }
+          beatNow = beat; paces = [];
+        } else paces.push(gap);
         let vt = 0;
         if (!document.hidden) {
           if (t >= T.act && t < T.card && !clipFailed) {
@@ -823,7 +975,7 @@ window.unionShots = {
     const draw = () => st.frame(at, vt);
     media.video.addEventListener('seeked', draw);
     media.video.addEventListener('loadeddata', () => { media.video.currentTime = vt; });
-    media.gaze.addEventListener('load', draw);
+    for (const image of [media.gaze, media.street, media.face, media.name]) image.addEventListener('load', () => setTimeout(draw, 30));
     try { media.video.currentTime = vt; } catch { /* not loaded yet */ }
     draw();
     return st;
