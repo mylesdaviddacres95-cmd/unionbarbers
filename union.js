@@ -527,7 +527,7 @@ window.unionShots = {
     cel.append(media.video);
     host.append(el);
     const g = fx.getContext('2d');
-    let w = 0, h = 0, P = 0, px = 1, diag = 0, phone = 1;
+    let w = 0, h = 0, P = 0, px = 1, diag = 0, phone = 1, titleY = 0;
     // The tinted street, the vignette and the dot screen are painted once, so moving it costs nothing.
     function backdrop() {
       const image = media.street;
@@ -559,9 +559,12 @@ window.unionShots = {
       bands.style.left = (w - diag * 1.06) / 2 + 'px'; bands.style.top = (h - diag * 1.06) / 2 + 'px';
       slash.style.width = diag * 1.3 + 'px'; slash.style.left = (w - diag * 1.3) / 2 + 'px';
       el.style.setProperty('--p', P + 'px');
+      // the title card never runs off the bottom of a short screen
+      titleY = min(h * (phone ? .615 : .57), h * .94 - title.offsetHeight);
       backdrop();
     }
     measure();
+    { const name = title.querySelector('img'); if (name && !name.complete) name.addEventListener('load', measure, { once: true }); }
     const last = new Map();
     const set = (node, prop, value) => { const key = node.className + prop; if (last.get(key) !== value) { last.set(key, value); node.style[prop] = value; } };
     const show = (node, on) => set(node, 'visibility', on ? 'visible' : 'hidden');
@@ -703,7 +706,7 @@ window.unionShots = {
         const s = 2.7 - 1.7 * p, a = ramp(t, T.card + 90, T.card + 170);
         const rumble = p < 1 ? 0 : max(0, 1 - ramp(t, T.card + 330, T.card + 560)) * w * .008;
         set(title, 'opacity', a.toFixed(3));
-        set(title, 'transform', 'translate3d(' + jit(5, rumble).toFixed(1) + 'px,' + (h * (phone ? .615 : .6) + jit(6, rumble)).toFixed(1) + 'px,0) rotate(-4deg) scale(' + s.toFixed(4) + ')');
+        set(title, 'transform', 'translate3d(' + jit(5, rumble).toFixed(1) + 'px,' + (titleY + jit(6, rumble)).toFixed(1) + 'px,0) rotate(-4deg) scale(' + s.toFixed(4) + ')');
         set(title.firstChild, 'transform', 'scaleX(' + out5(ramp(t, T.card + 300, T.card + 520)).toFixed(3) + ')');
         set(title.children[2], 'opacity', ramp(t, T.card + 380, T.card + 560).toFixed(3));
         const said = title.children[3];
