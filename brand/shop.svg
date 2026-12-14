@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 617 100" fill="#f5f3ef" fill-rule="evenodd"><title>THE SHOP</title><defs><mask id="blade"><rect width="100%" height="100%" fill="white"/><path d="M0 84L617 33L0 89Z" fill="black"/></mask></defs><g mask="url(#blade)"><g transform="translate(33) skewX(-17)"><path transform="translate(0)" d="M-2 0H77V24H52V100H24V24H-2Z"/>
+<path transform="translate(80)" d="M0 0H28V38H48V0H76V100H48V61H28V100H0Z"/>
+<path transform="translate(161)" d="M0 0H72L63 23H28V38H61V60H28V77H70L62 100H0Z"/>
+
+<path transform="translate(263)" d="M13 0H75L68 23H28V37H63L75 49V86L61 100H0L7 77H47V62H13L0 49V13Z"/>
+<path transform="translate(343)" d="M0 0H28V38H48V0H76V100H48V61H28V100H0Z"/>
+<path transform="translate(424)" d="M14 0H66L78 12V86L64 100H13L0 87V14ZM28 23V77H50V23Z"/>
+<path transform="translate(507)" d="M0 0H63L75 12V53L61 67H28V100H0ZM28 23V44H47V23Z"/></g></g></svg>

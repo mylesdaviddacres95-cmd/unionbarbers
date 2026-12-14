@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 355 100" fill="#f5f3ef" fill-rule="evenodd"><title>FAQS</title><defs><mask id="blade"><rect width="100%" height="100%" fill="white"/><path d="M0 84L355 33L0 89Z" fill="black"/></mask></defs><g mask="url(#blade)"><g transform="translate(33) skewX(-17)"><path transform="translate(0)" d="M0 0H73L64 23H28V40H62V63H28V100H0Z"/>
+<path transform="translate(73)" d="M0 100L23 0H62L84 100H55L52 83H31L28 100ZM34 61H49L41 19Z"/>
+<path transform="translate(160)" d="M14 0H66L78 12V80L71 87L85 104H57L54 100H13L0 87V14ZM28 23V77H38L31 65H50V23Z"/>
+<path transform="translate(245)" d="M13 0H75L68 23H28V37H63L75 49V86L61 100H0L7 77H47V62H13L0 49V13Z"/></g></g></svg>

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 441 100" fill="#f5f3ef" fill-rule="evenodd"><title>JAMEL</title><defs><mask id="blade"><rect width="100%" height="100%" fill="white"/><path d="M0 84L441 33L0 89Z" fill="black"/></mask></defs><g mask="url(#blade)"><g transform="translate(33) skewX(-17)"><path transform="translate(0)" d="M42 0H70V84L54 100H11L0 89V59H26V77H42Z"/>
+<path transform="translate(75)" d="M0 100L23 0H62L84 100H55L52 83H31L28 100ZM34 61H49L41 19Z"/>
+<path transform="translate(162)" d="M0 100V0H34L51 49L68 0H101V100H75V41L58 91H42L26 42V100Z"/>
+<path transform="translate(268)" d="M0 0H72L63 23H28V38H61V60H28V77H70L62 100H0Z"/>
+<path transform="translate(342)" d="M0 0H28V76H69L59 100H0Z"/></g></g></svg>

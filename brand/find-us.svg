@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 495 100" fill="#f5f3ef" fill-rule="evenodd"><title>FIND US</title><defs><mask id="blade"><rect width="100%" height="100%" fill="white"/><path d="M0 84L495 33L0 89Z" fill="black"/></mask></defs><g mask="url(#blade)"><g transform="translate(33) skewX(-17)"><path transform="translate(0)" d="M0 0H73L64 23H28V40H62V63H28V100H0Z"/>
+<path transform="translate(73)" d="M0 0H28V100H0Z"/>
+<path transform="translate(106)" d="M0 0H28L54 49V0H80V100H54L26 49V100H0Z"/>
+<path transform="translate(191)" d="M0 0H62L78 16V83L61 100H0ZM28 23V77H50V23Z"/>
+
+<path transform="translate(302)" d="M0 0H28V76H50V0H78V86L64 100H13L0 87Z"/>
+<path transform="translate(385)" d="M13 0H75L68 23H28V37H63L75 49V86L61 100H0L7 77H47V62H13L0 49V13Z"/></g></g></svg>

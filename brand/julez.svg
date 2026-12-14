@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 410 100" fill="#f5f3ef" fill-rule="evenodd"><title>JULEZ</title><defs><mask id="blade"><rect width="100%" height="100%" fill="white"/><path d="M0 84L410 33L0 89Z" fill="black"/></mask></defs><g mask="url(#blade)"><g transform="translate(33) skewX(-17)"><path transform="translate(0)" d="M42 0H70V84L54 100H11L0 89V59H26V77H42Z"/>
+<path transform="translate(75)" d="M0 0H28V76H50V0H78V86L64 100H13L0 87Z"/>
+<path transform="translate(158)" d="M0 0H28V76H69L59 100H0Z"/>
+<path transform="translate(227)" d="M0 0H72L63 23H28V38H61V60H28V77H70L62 100H0Z"/>
+<path transform="translate(301)" d="M0 0H75V20L34 77H76L69 100H-3V80L38 23H0Z"/></g></g></svg>

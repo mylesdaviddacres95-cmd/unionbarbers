@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1006 100" fill="#f5f3ef" fill-rule="evenodd"><title>UNION BARBERS</title><defs><mask id="blade"><rect width="100%" height="100%" fill="white"/><path d="M0 84L1006 33L0 89Z" fill="black"/></mask></defs><g mask="url(#blade)"><g transform="translate(33) skewX(-17)"><path transform="translate(0)" d="M0 0H28V76H50V0H78V86L64 100H13L0 87Z"/>
+<path transform="translate(83)" d="M0 0H28L54 49V0H80V100H54L26 49V100H0Z"/>
+<path transform="translate(168)" d="M0 0H28V100H0Z"/>
+<path transform="translate(201)" d="M14 0H66L78 12V86L64 100H13L0 87V14ZM28 23V77H50V23Z"/>
+<path transform="translate(284)" d="M0 0H28L54 49V0H80V100H54L26 49V100H0Z"/>
+
+<path transform="translate(397)" d="M0 0H64L76 12V40L66 49L77 58V87L64 100H0ZM28 21V38H49V21ZM28 60V79H49V60Z"/>
+<path transform="translate(480)" d="M0 100L23 0H62L84 100H55L52 83H31L28 100ZM34 61H49L41 19Z"/>
+<path transform="translate(567)" d="M0 0H64L77 13V49L64 62L82 100H51L36 66H28V100H0ZM28 23V44H49V23Z"/>
+<path transform="translate(653)" d="M0 0H64L76 12V40L66 49L77 58V87L64 100H0ZM28 21V38H49V21ZM28 60V79H49V60Z"/>
+<path transform="translate(736)" d="M0 0H72L63 23H28V38H61V60H28V77H70L62 100H0Z"/>
+<path transform="translate(810)" d="M0 0H64L77 13V49L64 62L82 100H51L36 66H28V100H0ZM28 23V44H49V23Z"/>
+<path transform="translate(896)" d="M13 0H75L68 23H28V37H63L75 49V86L61 100H0L7 77H47V62H13L0 49V13Z"/></g></g></svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 625 100" fill="#f5f3ef" fill-rule="evenodd"><title>SERVICES</title><defs><mask id="blade"><rect width="100%" height="100%" fill="white"/><path d="M0 84L625 33L0 89Z" fill="black"/></mask></defs><g mask="url(#blade)"><g transform="translate(33) skewX(-17)"><path transform="translate(0)" d="M13 0H75L68 23H28V37H63L75 49V86L61 100H0L7 77H47V62H13L0 49V13Z"/>
+<path transform="translate(80)" d="M0 0H72L63 23H28V38H61V60H28V77H70L62 100H0Z"/>
+<path transform="translate(154)" d="M0 0H64L77 13V49L64 62L82 100H51L36 66H28V100H0ZM28 23V44H49V23Z"/>
+<path transform="translate(240)" d="M0 0H29L41 75L54 0H82L60 100H22Z"/>
+<path transform="translate(327)" d="M0 0H28V100H0Z"/>
+<path transform="translate(360)" d="M14 0H63L75 12V38H47V23H28V77H47V61H75V87L62 100H13L0 87V14Z"/>
+<path transform="translate(441)" d="M0 0H72L63 23H28V38H61V60H28V77H70L62 100H0Z"/>
+<path transform="translate(515)" d="M13 0H75L68 23H28V37H63L75 49V86L61 100H0L7 77H47V62H13L0 49V13Z"/></g></g></svg>

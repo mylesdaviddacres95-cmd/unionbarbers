@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 746 100" fill="#f5f3ef" fill-rule="evenodd"><title>THE FAMILY</title><defs><mask id="blade"><rect width="100%" height="100%" fill="white"/><path d="M0 84L746 33L0 89Z" fill="black"/></mask></defs><g mask="url(#blade)"><g transform="translate(33) skewX(-17)"><path transform="translate(0)" d="M-2 0H77V24H52V100H24V24H-2Z"/>
+<path transform="translate(80)" d="M0 0H28V38H48V0H76V100H48V61H28V100H0Z"/>
+<path transform="translate(161)" d="M0 0H72L63 23H28V38H61V60H28V77H70L62 100H0Z"/>
+
+<path transform="translate(263)" d="M0 0H73L64 23H28V40H62V63H28V100H0Z"/>
+<path transform="translate(336)" d="M0 100L23 0H62L84 100H55L52 83H31L28 100ZM34 61H49L41 19Z"/>
+<path transform="translate(423)" d="M0 100V0H34L51 49L68 0H101V100H75V41L58 91H42L26 42V100Z"/>
+<path transform="translate(529)" d="M0 0H28V100H0Z"/>
+<path transform="translate(562)" d="M0 0H28V76H69L59 100H0Z"/>
+<path transform="translate(631)" d="M-2 0H28L41 37L54 0H83L54 62V100H26V62Z"/></g></g></svg>
