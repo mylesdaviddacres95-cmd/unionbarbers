@@ -630,12 +630,19 @@ window.unionShots = {
     const all = q('.show-all'), fx = q('.show-fx'), hero = q('.show-hero'), plate = q('.show-plate'), video = media.video;
     const title = q('.show-title'), hud = q('.show-hud'), slash = q('.show-slash'), flash = q('.show-flash');
     q('.show-reel').append(video);
+    // decode the title card's pictures now, so the card does not stall when it lands
+    for (const image of el.querySelectorAll('.show-hero, .show-title img')) image.decode?.().catch(() => {});
     host.append(el);
     const g = fx.getContext('2d', { alpha: false });
     let w = 0, h = 0, P = 0, px = 1, diag = 0, phone = 1, titleY = 0;
     let kit = {};
     const layer = document.createElement('canvas'), lg = layer.getContext('2d');
     let layerKey = '', dim = null, dimFor = '', dimFrom = null, dots = null;
+    // The clip is copied into its own picture once per drawing (twelve times a second, as it was
+    // animated) and stamped from there. Copying a video frame is the dearest thing a browser does
+    // on a canvas, Safari most of all, so it must not happen on every frame.
+    const reel = document.createElement('canvas'), rg = reel.getContext('2d', { alpha: false });
+    let reelKey = null;
 
     // The street as one beat needs it: dimmed to that beat's level, and on the title card with
     // the dark foot the lettering sits on. Made at the cut, then drawn as a single opaque picture.
@@ -663,6 +670,7 @@ window.unionShots = {
       P = panelSize(w, h); diag = hypot(w, h);
       px = min(devicePixelRatio || 1, 3, Math.sqrt(allowance() / (w * h)));
       fx.width = layer.width = round(w * px); fx.height = layer.height = round(h * px); layerKey = '';
+      reel.width = reel.height = min(1080, round(P * px)); reelKey = null;
       slash.style.width = diag * 1.3 + 'px'; slash.style.left = (w - diag * 1.3) / 2 + 'px';
       el.style.setProperty('--p', P + 'px');
       // the title card never runs off the bottom of a short screen
@@ -808,8 +816,13 @@ window.unionShots = {
         // the clip plays inside the slanted window
         g.save(); g.translate(cx + P / 2, cy + P / 2); g.rotate(turn * PI / 180); g.scale(scale, scale); g.translate(-P / 2, -P / 2);
         g.beginPath(); g.moveTo(P * .1023, P * .013); g.lineTo(P * .985, P * .013); g.lineTo(P * .8977, P * .987); g.lineTo(P * .015, P * .987); g.closePath(); g.clip();
-        g.fillStyle = fin ? part.colour : '#f2eee6'; g.fillRect(0, 0, P, P);
-        if (video.readyState >= 2) { try { g.drawImage(video, 0, 0, P, P); } catch { /* not decodable yet */ } }
+        if (video.readyState >= 2) {
+          // taken halfway through each drawing, so a frame that arrives a little late is never missed
+          const key = floor(video.currentTime * 12 - .5);
+          if (key !== reelKey) { try { rg.drawImage(video, 0, 0, reel.width, reel.height); reelKey = key; } catch { /* not decodable yet */ } }
+        }
+        if (reelKey !== null) g.drawImage(reel, 0, 0, P, P);
+        else { g.fillStyle = fin ? part.colour : '#f2eee6'; g.fillRect(0, 0, P, P); }
         if (dots) { g.globalAlpha = .15; g.fillStyle = dots; g.beginPath(); g.moveTo(0, 0); g.lineTo(P * .56, 0); g.lineTo(0, P * .6); g.fill(); }
         g.restore();
         // name plate slides under the panel

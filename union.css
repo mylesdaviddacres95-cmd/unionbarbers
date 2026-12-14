@@ -1,5 +1,6 @@
 /* Union Barbers. Tokens, reset and the parts every page shares. Phone first. */
 @font-face{font-family:InterTight;src:url("assets/inter-tight.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:UnionCut;src:url("assets/union-cut.woff2") format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:Jet;src:url("assets/jetbrains-mono.woff2") format("woff2");font-weight:100 800;font-display:swap}
 :root{
   --red:#fa1437;
@@ -382,7 +383,13 @@ img{-webkit-user-drag:none}
 .chip::before{content:"";width:9px;height:9px;background:var(--red);transform:rotate(45deg)}
 .hero-name{display:block;margin-top:6px;--cap:clamp(50px,15.5vw,92px);filter:drop-shadow(3px 4px 0 #09090e)}
 .hero-copy{position:relative;z-index:3;padding:14px var(--edge) 40px}
-.hero h1{margin-top:12px;font-size:clamp(35px,10.4vw,76px);font-weight:900;line-height:.97;letter-spacing:-.04em;text-wrap:balance}
+.hero h1{margin-top:12px;font-size:clamp(35px,10.4vw,76px)}
+/* Headlines in the shop's own cut lettering: polished steel, sliced once along each line, with a hard red shadow. */
+.hero h1,.phero h1{font-family:UnionCut,InterTight,system-ui,sans-serif;font-weight:400;font-synthesis:none;letter-spacing:0;line-height:1;text-wrap:balance;
+  padding:0 .3em .14em 0;margin-right:-.3em;color:var(--paper);
+  background:linear-gradient(180deg,#fff 9%,#efe9e1 51%,transparent 51% 56.5%,#8f8781 56.5%,#d8d1c9 72%,#fff 84%) 0 0/100% 1em repeat-y;
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(.045em .05em 0 var(--red))}
 .lede{margin-top:14px;font-size:17.5px;line-height:1.45;color:#dddce0;max-width:44ch}
 .proof{display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px;margin-top:20px;padding-top:14px;border-top:1px solid var(--rule)}
 .score{display:flex;align-items:center;gap:10px;min-height:44px}
@@ -575,7 +582,7 @@ main{overflow-x:clip}
 .phero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#09090e59,#09090ed9 55%,#09090e)}
 .phero-copy{padding:38px var(--edge) 40px}
 .phero-word{margin-top:14px;--cap:clamp(52px,15vw,120px);filter:drop-shadow(3px 4px 0 #09090e)}
-.phero h1{margin-top:16px;font-size:clamp(25px,6.8vw,44px);font-weight:880;line-height:1.08;letter-spacing:-.03em;text-wrap:balance}
+.phero h1{margin-top:16px;font-size:clamp(27px,7.4vw,48px)}
 .phero .cta{margin-top:24px;width:100%;max-width:440px}
 .phero-actions{display:grid;gap:18px;margin-top:6px}
 .phero-actions .btn{justify-self:start;margin-left:8px}
