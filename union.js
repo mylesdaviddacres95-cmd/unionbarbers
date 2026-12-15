@@ -1,4 +1,4 @@
-window.unionCast={"julez":{"name":"Julez","booking":"Jules","n":"01","role":"Barber","colour":"#cf0629","d":-1,"mark":{"w":410,"svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"2460\" height=\"600\" viewBox=\"0 0 410 100\" fill=\"#f5f3ef\" fill-rule=\"evenodd\"><defs><mask id=\"cut2\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><path d=\"M0 84L410 33L0 89Z\"/></mask></defs><g mask=\"url(#cut2)\"><g transform=\"translate(33) skewX(-17)\"><path transform=\"translate(0)\" d=\"M42 0H70V84L54 100H11L0 89V59H26V77H42Z\"/><path transform=\"translate(75)\" d=\"M0 0H28V76H50V0H78V86L64 100H13L0 87Z\"/><path transform=\"translate(158)\" d=\"M0 0H28V76H69L59 100H0Z\"/><path transform=\"translate(227)\" d=\"M0 0H72L63 23H28V38H61V60H28V77H70L62 100H0Z\"/><path transform=\"translate(301)\" d=\"M0 0H75V20L34 77H76L69 100H-3V80L38 23H0Z\"/></g></g></svg>"},"quote":{"text":"Absolutely brilliant barbers and awesome guys, would highly recommend.","who":"Alvin"}},"jamel":{"name":"Jamel","booking":"Jamel","n":"02","role":"Owner and barber","colour":"#e31132","d":1,"mark":{"w":441,"svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"2646\" height=\"600\" viewBox=\"0 0 441 100\" fill=\"#f5f3ef\" fill-rule=\"evenodd\"><defs><mask id=\"cut4\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><path d=\"M0 84L441 33L0 89Z\"/></mask></defs><g mask=\"url(#cut4)\"><g transform=\"translate(33) skewX(-17)\"><path transform=\"translate(0)\" d=\"M42 0H70V84L54 100H11L0 89V59H26V77H42Z\"/><path transform=\"translate(75)\" d=\"M0 100L23 0H62L84 100H55L52 83H31L28 100ZM34 61H49L41 19Z\"/><path transform=\"translate(162)\" d=\"M0 100V0H34L51 49L68 0H101V100H75V41L58 91H42L26 42V100Z\"/><path transform=\"translate(268)\" d=\"M0 0H72L63 23H28V38H61V60H28V77H70L62 100H0Z\"/><path transform=\"translate(342)\" d=\"M0 0H28V76H69L59 100H0Z\"/></g></g></svg>"},"quote":{"text":"Best barber in Leeds","who":"Myles"}},"rem":{"name":"Rem","booking":"Remy","n":"03","role":"Barber","colour":"#384864","d":1,"mark":{"w":296,"svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1776\" height=\"600\" viewBox=\"0 0 296 100\" fill=\"#f5f3ef\" fill-rule=\"evenodd\"><defs><mask id=\"cut6\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><path d=\"M0 84L296 33L0 89Z\"/></mask></defs><g mask=\"url(#cut6)\"><g transform=\"translate(33) skewX(-17)\"><path transform=\"translate(0)\" d=\"M0 0H64L77 13V49L64 62L82 100H51L36 66H28V100H0ZM28 23V44H49V23Z\"/><path transform=\"translate(86)\" d=\"M0 0H72L63 23H28V38H61V60H28V77H70L62 100H0Z\"/><path transform=\"translate(160)\" d=\"M0 100V0H34L51 49L68 0H101V100H75V41L58 91H42L26 42V100Z\"/></g></g></svg>"},"quote":{"text":"Remy is genuinely top drawer. Man does not miss","who":"Finlay"}}};window.unionHours=[{"days":["Monday","Tuesday","Wednesday","Thursday"],"opens":"10:00","closes":"18:00"},{"days":["Friday"],"opens":"10:00","closes":"21:00"},{"days":["Saturday"],"opens":"11:00","closes":"16:00"},{"days":["Sunday"],"closed":true}];
+window.unionCast={"julez":{"name":"Julez","booking":"Jules","n":"01","role":"Barber","colour":"#cf0629","d":-1,"mark":{"w":410,"svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"2460\" height=\"600\" viewBox=\"0 0 410 100\" fill=\"#f5f3ef\" fill-rule=\"evenodd\"><defs><mask id=\"cut2\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><path d=\"M0 84L410 33L0 89Z\"/></mask></defs><g mask=\"url(#cut2)\"><g transform=\"translate(33) skewX(-17)\"><path transform=\"translate(0)\" d=\"M42 0H70V84L54 100H11L0 89V59H26V77H42Z\"/><path transform=\"translate(75)\" d=\"M0 0H28V76H50V0H78V86L64 100H13L0 87Z\"/><path transform=\"translate(158)\" d=\"M0 0H28V76H69L59 100H0Z\"/><path transform=\"translate(227)\" d=\"M0 0H72L63 23H28V38H61V60H28V77H70L62 100H0Z\"/><path transform=\"translate(301)\" d=\"M0 0H75V20L34 77H76L69 100H-3V80L38 23H0Z\"/></g></g></svg>"}},"jamel":{"name":"Jamel","booking":"Jamel","n":"02","role":"Barber","colour":"#e31132","d":1,"mark":{"w":441,"svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"2646\" height=\"600\" viewBox=\"0 0 441 100\" fill=\"#f5f3ef\" fill-rule=\"evenodd\"><defs><mask id=\"cut4\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><path d=\"M0 84L441 33L0 89Z\"/></mask></defs><g mask=\"url(#cut4)\"><g transform=\"translate(33) skewX(-17)\"><path transform=\"translate(0)\" d=\"M42 0H70V84L54 100H11L0 89V59H26V77H42Z\"/><path transform=\"translate(75)\" d=\"M0 100L23 0H62L84 100H55L52 83H31L28 100ZM34 61H49L41 19Z\"/><path transform=\"translate(162)\" d=\"M0 100V0H34L51 49L68 0H101V100H75V41L58 91H42L26 42V100Z\"/><path transform=\"translate(268)\" d=\"M0 0H72L63 23H28V38H61V60H28V77H70L62 100H0Z\"/><path transform=\"translate(342)\" d=\"M0 0H28V76H69L59 100H0Z\"/></g></g></svg>"}},"rem":{"name":"Rem","booking":"Remy","n":"03","role":"Barber","colour":"#384864","d":1,"mark":{"w":296,"svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1776\" height=\"600\" viewBox=\"0 0 296 100\" fill=\"#f5f3ef\" fill-rule=\"evenodd\"><defs><mask id=\"cut6\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><path d=\"M0 84L296 33L0 89Z\"/></mask></defs><g mask=\"url(#cut6)\"><g transform=\"translate(33) skewX(-17)\"><path transform=\"translate(0)\" d=\"M0 0H64L77 13V49L64 62L82 100H51L36 66H28V100H0ZM28 23V44H49V23Z\"/><path transform=\"translate(86)\" d=\"M0 0H72L63 23H28V38H61V60H28V77H70L62 100H0Z\"/><path transform=\"translate(160)\" d=\"M0 100V0H34L51 49L68 0H101V100H75V41L58 91H42L26 42V100Z\"/></g></g></svg>"}}};window.unionHours=[{"days":["Monday","Tuesday","Wednesday","Thursday"],"opens":"10:00","closes":"18:00"},{"days":["Friday"],"opens":"10:00","closes":"21:00"},{"days":["Saturday"],"opens":"11:00","closes":"16:00"},{"days":["Sunday"],"closed":true}];
 /* js/shots.js */
 // Character direction, palette and shot durations in seconds.
 window.unionShots = {
@@ -375,12 +375,12 @@ window.unionShots = {
   const films = window.unionShots, cast = window.unionCast;
   const root = document.body.dataset.root || '';
   const ink = '#09090e', bone = '#f4f2ed', red = '#fa1437';
-  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
   // Beats, in milliseconds.
   const T = { impact: 0, bands: 360, eyes: 1120, steel: 2380, act: 3440, fin: 4440, card: 5700, split: 7350, end: 8100 };
   const CUT = 1.0;            // the clip changes shot at one second
   const twos = t => floor(t / 83.34); // drawings are held for two frames, like the clip
+  const highlights = [[0, 70], [T.eyes + 150, 130], [T.steel, 150], [T.act - 10, 170], [T.fin - 10, 150], [T.card - 30, 260]];
 
   // ---------- assets ----------
   let queued;
@@ -408,7 +408,10 @@ window.unionShots = {
     pace();
     const media = queued = { id, video, name, gaze: load('characters/gaze.webp'), face: load('characters/' + id + '.webp'), street: load('assets/street.webp') };
     // Paint what the canvas will need while the visitor is still choosing, so the hit lands clean.
-    const warm = () => { if (queued === media) outfit(media, innerWidth, innerHeight); };
+    const warm = () => {
+      if (queued !== media) return;
+      try { outfit(media, innerWidth, innerHeight); } catch { /* retry on the first frame */ }
+    };
     for (const image of [media.street, media.face, media.name]) { if (ready(image)) warm(); else image.addEventListener('load', warm, { once: true }); }
     return media;
   }
@@ -567,8 +570,7 @@ window.unionShots = {
         '<div class="show-reel"></div>' +
         '<img class="show-hero" alt="" src="' + root + 'characters/' + id + '.webp">' +
         '<div class="show-plate"><b>' + who.n + '</b>' + name + '<span>' + who.role + '</span></div>' +
-        '<div class="show-title"><i></i>' + name + '<span><b>' + who.role + '</b> Union Barbers, Hyde Park, Leeds</span>' +
-          (who.quote ? '<q>“' + esc(who.quote.text) + '”<cite>' + esc(who.quote.who) + ', Booksy review</cite></q>' : '') + '</div>' +
+        '<div class="show-title"><i></i>' + name + '<span><b>' + who.role + '</b> Union Barbers, Hyde Park, Leeds</span></div>' +
         '<div class="show-hud"><img src="' + root + 'brand/union.svg" alt=""></div>' +
         '<div class="show-slash"><i></i></div>' +
         '<div class="show-flash"></div>' +
@@ -632,10 +634,9 @@ window.unionShots = {
     q('.show-reel').append(video);
     // decode the title card's pictures now, so the card does not stall when it lands
     for (const image of el.querySelectorAll('.show-hero, .show-title img')) image.decode?.().catch(() => {});
-    host.append(el);
     const g = fx.getContext('2d', { alpha: false });
     let w = 0, h = 0, P = 0, px = 1, diag = 0, phone = 1, titleY = 0;
-    let kit = {};
+    let kit = {}, refreshKit = false;
     const layer = document.createElement('canvas'), lg = layer.getContext('2d');
     let layerKey = '', dim = null, dimFor = '', dimFrom = null, dots = null;
     // The clip is copied into its own picture once per drawing (twelve times a second, as it was
@@ -680,12 +681,14 @@ window.unionShots = {
       tc.fillStyle = ink; tc.beginPath(); tc.arc(2.5, 2.5, 1.1, 0, PI * 2); tc.fill();
       dots = g.createPattern(tile, 'repeat');
       kit = outfit(media, w, h);
+      refreshKit = false;
     }
-    measure();
+    // Decode and resize events only invalidate the cache. All drawing happens in the guarded frame.
+    function invalidate() { w = 0; }
     for (const image of [media.street, media.face, media.name]) {
-      if (!ready(image)) image.addEventListener('load', () => { kit = outfit(media, w, h); }, { once: true });
+      if (!ready(image)) image.addEventListener('load', () => { refreshKit = true; }, { once: true });
     }
-    { const name = title.querySelector('img'); if (name && !name.complete) name.addEventListener('load', measure, { once: true }); }
+    { const name = title.querySelector('img'); if (name && !name.complete) name.addEventListener('load', invalidate, { once: true }); }
     // Styles are written only when they change. The record is kept per element.
     const last = new WeakMap();
     const set = (node, prop, value) => {
@@ -695,8 +698,7 @@ window.unionShots = {
     };
     const show = (node, on) => set(node, 'visibility', on ? 'visible' : 'hidden');
     const slabs = [part.colour, bone, '#101117'];
-    // The eyes and the blade are drawings, so like the clip they are held for two frames:
-    // redrawn twelve times a second and stamped in between.
+    // Cache the close-ups between drawings. The camera and particles can still move every frame.
     function held(key, draw, top = 0, foot = 1) {
       const y = round(top * layer.height), n = round((foot - top) * layer.height);
       if (key !== layerKey) {
@@ -710,17 +712,22 @@ window.unionShots = {
 
     // One frame of the whole sequence at time t. vt is the clip's own time in seconds.
     function frame(t, vt) {
-      if (!w) measure();
+      if (!w || !h) measure();
+      if (!w || !h) return;
+      if (refreshKit) { kit = outfit(media, w, h); refreshKit = false; }
       const beat = t < T.bands ? 'impact' : t < T.eyes ? 'bands' : t < T.steel ? 'eyes' : t < T.act ? 'steel' : t < T.fin ? 'act' : t < T.card ? 'fin' : 'card';
       const sec = t / 1000, k = twos(t);
+      // Draw the eyes and steel on ones at 24 fps. Keep twos on slower devices and in the clip.
+      const step = allowance() <= FLOOR || cadence > 1000 / 24 ? 1000 / 12 : 1000 / 24;
+      const insert = floor(t / step) * step;
       const jit = (n, amp) => (frac(sin(k * 12.9898 + n * 78.233) * 43758.5453) - .5) * 2 * amp;
       if (el.dataset.beat !== beat) el.dataset.beat = beat;
       const panelOn = beat === 'act' || beat === 'fin';
 
-      // flash frames
+      // A brief wash of light at each cut keeps the lettering and art visible.
       let fl = 0;
-      for (const [at, len] of [[0, 70], [T.eyes + 150, 130], [T.steel, 150], [T.act - 10, 170], [T.fin - 10, 150], [T.card - 30, 260]]) {
-        if (t >= at && t < at + len) fl = max(fl, 1 - ((t - at) / len) ** 2);
+      for (const [at, len] of highlights) {
+        if (t >= at && t < at + len) fl = .22 * (1 - (t - at) / len) ** 2;
       }
       set(flash, 'opacity', fl.toFixed(3));
 
@@ -759,10 +766,10 @@ window.unionShots = {
         }
       } else if (beat === 'eyes' || (beat === 'bands' && t > T.eyes - 60)) {
         streaks(g, w, h, sec, d, .5);
-        if (ready(media.gaze)) held('gaze' + k, c => {
+        if (ready(media.gaze)) held('gaze' + insert, c => {
           const zoom = 1 + .34 * phone;
           c.save(); c.translate(w * .5, h * .49); c.scale(zoom, zoom); c.translate(-w * .5, -h * .49);
-          window.drawGaze(c, w, h, id, ramp(k * 83.34, T.eyes, T.steel), media.gaze);
+          window.drawGaze(c, w, h, id, ramp(insert, T.eyes, T.steel), media.gaze);
           c.restore();
         }, phone ? .2 : 0, phone ? .8 : 1);
         sparks(g, w, h, sec, part.light, d, .6);
@@ -770,7 +777,7 @@ window.unionShots = {
         const u = ramp(t, T.steel, T.act);
         rays(g, w, h, sec, w * .5, h * .48, sin(u * PI), part.light, ink);
         streaks(g, w, h, sec, d, .45);
-        held('steel' + k, c => window.drawSteel(c, w, h, id, ramp(k * 83.34, T.steel, T.act)));
+        held('steel' + insert, c => window.drawSteel(c, w, h, id, ramp(insert, T.steel, T.act)));
         sparks(g, w, h, sec, part.light, d, 1);
         // a red slab crosses to hide the cut into the drawn shot
         if (u > .86) {
@@ -879,8 +886,6 @@ window.unionShots = {
         set(title, 'transform', 'translate3d(' + jit(5, rumble).toFixed(1) + 'px,' + (titleY + jit(6, rumble)).toFixed(1) + 'px,0) rotate(-4deg) scale(' + s.toFixed(4) + ')');
         set(title.firstChild, 'transform', 'scaleX(' + out5(ramp(t, T.card + 300, T.card + 520)).toFixed(3) + ')');
         set(title.children[2], 'opacity', ramp(t, T.card + 380, T.card + 560).toFixed(3));
-        const said = title.children[3];
-        if (said) { const q = out5(ramp(t, T.card + 560, T.card + 860)); set(said, 'opacity', ramp(t, T.card + 560, T.card + 700).toFixed(3)); set(said, 'transform', 'translate3d(0,' + ((1 - q) * 26).toFixed(1) + 'px,0)'); }
       }
     }
 
@@ -903,30 +908,21 @@ window.unionShots = {
         ], { duration: T.end - T.split, easing: 'cubic-bezier(.55,0,.24,1)', fill: 'forwards' });
       });
     }
-    return { el, frame, split, measure };
+    // First frame measures the mounted stage. Its caller can remove it even if measuring fails.
+    host.append(el);
+    return { el, frame, split, invalidate };
   }
 
   // ---------- playback ----------
-  // Resolves when the screen has opened. Rejects only on abort.
+  // Always release the stage and let the caller open the shop, including on skip or render failure.
   function play(host, id, { signal, audio, onSplit } = {}) {
     return new Promise(resolve => {
-      const media = prepare(id); queued = null;
-      const { video } = media;
-      const sfx = kit(audio);
-      const st = stage(host, id, media);
-      host.classList.add('projecting');
-      st.frame(0, 0); // the first flash frame goes up with the tap
+      if (signal?.aborted) { resolve(); return; }
+      let media, video, sfx, st;
       let t = 0, lastNow = performance.now(), raf, done = false, clipStarted = false, stalledFor = 0, clipFailed = false, opened = false;
       const cues = [[0, 'hit'], [T.bands, 'band'], [T.bands + 90, 'band'], [T.bands + 180, 'band'], [T.eyes + 180, 'eyes'], [T.steel + 60, 'steel'], [T.act, 'cutTo'], [T.fin, 'cutTo'], [T.card - 150, 'strike'], [T.card + 90, 'slam'], [T.split, 'open']];
       let cue = 0, beatNow = '', paces = [], eased = 0;
-      // Start and pause inside the tap so phones allow playback later in the sequence.
-      video.currentTime = 0;
-      const unlock = video.play();
-      // It runs for a moment, unseen, so the decoder is awake when the drawn shots start.
-      if (unlock) unlock.then(() => setTimeout(() => { if (!clipStarted && !done) video.pause(); }, 260)).catch(() => {});
-      video.addEventListener('error', () => { clipFailed = true; });
-      const onResize = () => st.measure();
-      addEventListener('resize', onResize);
+      const onResize = () => st.invalidate();
       function finish() {
         if (done) return;
         done = true;
@@ -935,16 +931,21 @@ window.unionShots = {
         document.removeEventListener('visibilitychange', onVisible);
         signal?.removeEventListener('abort', finish);
         host.classList.remove('projecting');
-        release(media);
-        st.el.remove();
+        st?.el.remove();
+        try { release(media); } catch { /* the media player may already be unavailable */ }
         resolve();
       }
+      function failed(error) {
+        finish();
+        console.warn('The entrance could not finish. Opening the shop.', error);
+      }
       function onVisible() { lastNow = performance.now(); if (document.hidden) video.pause(); else if (clipStarted && t < T.card) video.play().catch(() => {}); }
-      document.addEventListener('visibilitychange', onVisible);
-      signal?.addEventListener('abort', finish);
       function tick(now) {
         if (done) return;
-        const gap = now - lastNow, dt = min(250, gap); lastNow = now;
+        try { advance(now); } catch (error) { failed(error); }
+      }
+      function advance(now) {
+        const gap = now - lastNow, dt = clamp(gap, 0, 250); lastNow = now;
         // At each cut, look at how the last beat ran. A device that could not hold pace gets a
         // lighter canvas from here on, at most twice.
         const beat = st.el.dataset.beat;
@@ -952,7 +953,7 @@ window.unionShots = {
           if (paces.length > 8 && eased < 2 && !document.hidden) {
             const typical = paces.slice(3).sort((a, b) => a - b)[(paces.length - 3) >> 1];
             const fair = max(24, (cadence || 16.7) * 1.45);
-            if (typical > fair && allowance() > FLOOR) { tighten(typical > fair * 1.4 ? .5 : .7); eased++; st.measure(); }
+            if (typical > fair && allowance() > FLOOR) { tighten(typical > fair * 1.4 ? .5 : .7); eased++; st.invalidate(); }
           }
           beatNow = beat; paces = [];
         } else paces.push(gap);
@@ -994,7 +995,24 @@ window.unionShots = {
         st.frame(t, vt);
         raf = requestAnimationFrame(tick);
       }
-      raf = requestAnimationFrame(tick);
+      try {
+        media = prepare(id); queued = null;
+        video = media.video;
+        sfx = kit(audio);
+        st = stage(host, id, media);
+        host.classList.add('projecting');
+        st.frame(0, 0);
+        // Start and pause inside the tap so phones allow playback later in the sequence.
+        video.currentTime = 0;
+        const unlock = video.play();
+        if (unlock) unlock.then(() => setTimeout(() => { if (!clipStarted && !done) video.pause(); }, 260)).catch(() => {});
+        video.addEventListener('error', () => { clipFailed = true; });
+        addEventListener('resize', onResize);
+        document.addEventListener('visibilitychange', onVisible);
+        signal?.addEventListener('abort', finish);
+        lastNow = performance.now();
+        raf = requestAnimationFrame(tick);
+      } catch (error) { failed(error); }
     });
   }
 
@@ -1098,11 +1116,36 @@ window.unionShots = {
     } catch { return; }
     for (const el of all('[data-status]')) {
       el.classList.toggle('open', open);
-      one('span', el).textContent = text;
+      one('span', el).textContent = el.closest('.hero') ? text.replace('Closed now. ', '') : text;
     }
     for (const row of all('[data-hours] > div')) row.classList.toggle('today', row.dataset.days.split(' ').includes(day));
   }
   if (hours) { status(); setInterval(status, 30000); document.addEventListener('visibilitychange', () => { if (!document.hidden) status(); }); }
+
+  // The section links stay visible when the bundle isn't available.
+  const nav = one('.topbar'), menu = one('.menu-toggle'), links = one('#sections');
+  if (menu && links) {
+    function toggleMenu(open) {
+      nav.classList.toggle('expanded', open);
+      menu.setAttribute('aria-expanded', String(open));
+      menu.textContent = open ? 'Close' : 'Menu';
+    }
+    menu.addEventListener('click', () => {
+      toggleMenu(menu.getAttribute('aria-expanded') !== 'true');
+      if (nav.classList.contains('expanded')) one('a', links).focus({ preventScroll: true });
+    });
+    document.addEventListener('click', e => {
+      if (nav.classList.contains('expanded') && !menu.contains(e.target)) toggleMenu(false);
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && nav.classList.contains('expanded')) {
+        toggleMenu(false);
+        menu.focus();
+      }
+    });
+    nav.addEventListener('focusout', e => { if (e.relatedTarget && !nav.contains(e.relatedTarget)) toggleMenu(false); });
+    matchMedia('(min-width:960px)').addEventListener('change', () => toggleMenu(false));
+  }
 
   // ---------- price filter ----------
   const tabs = all('.move-tabs button'), groups = all('.move-group');
@@ -1171,14 +1214,18 @@ window.unionShots = {
     selection.addEventListener('pointercancel', endSwipe);
     document.addEventListener('visibilitychange', sync);
     reduce.addEventListener('change', () => { if (reduce.matches) pause(true); });
-    new IntersectionObserver(([entry]) => { inView = entry.intersectionRatio >= .5; sync(); }, { threshold: .5 }).observe(selection);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([entry]) => { inView = entry.intersectionRatio >= .5; sync(); }, { threshold: .5 }).observe(selection);
+    } else { inView = true; sync(); }
     return { start(id) { first = Math.max(0, items.findIndex(item => item.dataset.review === id)); showAt(0); } };
   })();
 
   // ---------- the chosen barber shapes the page ----------
   const hero = one('.hero');
+  let selected = one('#shop')?.dataset.entrance || null;
   function setBarber(id) {
-    const who = cast?.[id] || null;
+    selected = Object.prototype.hasOwnProperty.call(cast, id) ? id : null;
+    const who = cast[selected];
     html.style.setProperty('--tone', who ? who.colour : '#e31132');
     if (hero) {
       const portrait = one('.hero-portrait', hero);
@@ -1191,27 +1238,57 @@ window.unionShots = {
       one('.hero-crew', hero).hidden = !!who;
       one('.hero-who', hero).hidden = !who;
       for (const name of all('.hero-name', hero)) name.hidden = name.dataset.name !== id;
-      one('[data-handoff]', hero).textContent = who
-        ? 'On Booksy, pick ' + who.booking + ' as your barber.'
-        : 'Pick your service, barber and time on Booksy.';
+      const note = one('[data-handoff]', hero);
+      note.hidden = !who;
+      note.textContent = who ? 'Choose ' + who.booking + ' on Booksy after picking your cut.' : '';
+      const change = one('.change');
+      if (change) change.textContent = who ? 'Change barber' : 'Choose barber';
     }
     for (const card of all('.bcard[data-barber]')) card.classList.toggle('chosen', card.dataset.barber === id);
     reviews.start(who ? id : null);
   }
 
-  // ---------- the dock appears once the first booking button has scrolled away ----------
-  const anchor = one('.hero-book') || one('.cta-main');
+  // Booksy opens on the shop listing. Match its actual labels and let the
+  // visitor choose again there. Without dialog support the links go straight on.
+  const slip = one('.slip');
+  if (slip?.showModal) {
+    for (const row of all('a[data-service]')) {
+      row.setAttribute('aria-haspopup', 'dialog');
+      row.addEventListener('click', e => {
+        if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+        const name = row.dataset.id === 'trainee' ? 'Tyreese' : cast[selected]?.booking;
+        one('#slip-heading', slip).textContent = one('.move-name', row).firstChild.textContent;
+        one('[data-minutes]', slip).textContent = one('.move-time', row).textContent;
+        one('[data-cost]', slip).textContent = one('.move-price', row).textContent;
+        one('[data-booksy]', slip).textContent = row.dataset.service;
+        one('[data-next]', slip).textContent = name
+          ? ', then look for ' + name + ' and choose an available time.'
+          : ', then pick your barber and an available time.';
+        slip.showModal();
+        e.preventDefault();
+      });
+    }
+    slip.addEventListener('click', e => {
+      if (e.target !== slip) return;
+      const rect = slip.getBoundingClientRect();
+      if (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom) slip.close();
+    });
+    one('a', slip).addEventListener('click', () => slip.close());
+  }
+
+  // Measure the whole hero, so a direct jump past it also activates quick actions.
+  const anchor = hero || one('.phero');
   if (one('.dock') && anchor && 'IntersectionObserver' in window) {
     new IntersectionObserver(([entry]) => {
       html.classList.toggle('dock-on', !entry.isIntersecting && entry.boundingClientRect.top < 0);
-    }, { threshold: 0 }).observe(anchor);
+    }, { rootMargin: '-88px 0px 0px' }).observe(anchor);
   }
 
   // ---------- play an entrance over the page ----------
   let playing = null;
   async function playEntrance(id, from) {
     if (playing || !cast?.[id]) return;
-    if (!window.unionShow || reduce.matches || still) { if (hero) { setBarber(id); storage.write('choice', id); storage.write('entered', id); } return; }
+    if (!window.unionShow || reduce.matches || still) return;
     const host = document.createElement('div');
     host.className = 'show-host';
     const skip = document.createElement('button');
@@ -1224,16 +1301,19 @@ window.unionShots = {
     skip.addEventListener('click', () => stop.abort());
     document.addEventListener('keydown', onKey);
     html.classList.add('showing');
+    const behind = all('#shop, #intro, .dock').filter(el => !el.inert);
+    behind.forEach(el => { el.inert = true; });
     skip.focus({ preventScroll: true });
     try {
       await window.unionShow.play(host, id, {
         signal: stop.signal, audio: sound.on ? sound.ctx : null,
-        onSplit() { skip.hidden = true; if (hero) { setBarber(id); storage.write('choice', id); storage.write('entered', id); } }
+        onSplit() { skip.hidden = true; }
       });
     } catch (err) {
       console.warn('The entrance could not finish.', err);
     } finally {
       document.removeEventListener('keydown', onKey);
+      behind.forEach(el => { el.inert = false; });
       html.classList.remove('showing');
       host.remove();
       playing = null;
@@ -1245,23 +1325,15 @@ window.unionShots = {
     if (button) playEntrance(button.dataset.play, button);
   });
   for (const button of all('[data-play]')) {
-    const warm = () => { if (!reduce.matches && !navigator.connection?.saveData) window.unionShow?.prepare(button.dataset.play); };
-    button.addEventListener('pointerenter', warm, { once: true });
-    button.addEventListener('touchstart', warm, { once: true, passive: true });
+    button.addEventListener('pointerenter', e => {
+      if (e.pointerType === 'mouse' && !reduce.matches && !still && !navigator.connection?.saveData) {
+        window.unionShow?.prepare(button.dataset.play);
+      }
+    }, { once: true });
   }
+  reduce.addEventListener('change', () => { if (reduce.matches) playing?.abort(); });
 
-  // ---------- pass it on ----------
-  for (const button of all('[data-share]')) {
-    button.hidden = false;
-    button.addEventListener('click', async () => {
-      const url = location.origin + location.pathname.replace(/[^/]*$/, '') + (button.dataset.share || '');
-      try {
-        if (navigator.share) await navigator.share({ title: document.title, url });
-        else { await navigator.clipboard.writeText(url); button.textContent = 'Link copied'; }
-      } catch { /* closed the share sheet */ }
-    });
-  }
-
+  html.classList.add('js');
   window.unionSite = { setBarber, playEntrance, sound, storage };
 
   // An inner page can be asked to open with its entrance: /jamel/?play
@@ -1271,7 +1343,6 @@ window.unionShots = {
 
 /* js/select.js */
 // Union Barbers: barber select. Tap a barber, or use the arrow keys, 1 to 3 and Enter.
-// Left alone, the screen cycles through the barbers like an arcade cabinet waiting for a player.
 (() => {
   'use strict';
   const one = (s, r = document) => r.querySelector(s);
@@ -1288,10 +1359,14 @@ window.unionShots = {
   const flags = new URLSearchParams(location.search);
   const still = flags.has('still');
   if (still) intro.classList.add('still');
+  function syncSound() { soundButton.hidden = still || reduce.matches; }
+  syncSound();
+  reduce.addEventListener('change', syncSound);
 
-  const asked = flags.get('barber'), stored = storage.read('choice'), entered = storage.read('entered');
-  let choice = cast[asked] ? asked : cast[stored] ? stored : 'jamel';
-  let running = false, runNumber = 0, playback = null, preloadTimer, idleTimer, attract;
+  const valid = id => Object.prototype.hasOwnProperty.call(cast, id);
+  const asked = valid(flags.get('barber')) ? flags.get('barber') : null, stored = storage.read('choice'), entered = storage.read('entered');
+  let choice = asked || (valid(stored) ? stored : 'jamel');
+  let running = false, runNumber = 0, playback = null, preloadTimer, tapped = null;
 
   function warm(id) {
     clearTimeout(preloadTimer);
@@ -1308,37 +1383,30 @@ window.unionShots = {
     one('span', confirm).textContent = 'Select ' + cast[id].name;
   }
 
-  // Attract mode. Any touch or key hands control to the visitor.
-  function rest() { clearTimeout(idleTimer); clearInterval(attract); idleTimer = attract = null; }
-  function waitForPlayer() {
-    rest();
-    if (still || reduce.matches) return;
-    idleTimer = setTimeout(() => {
-      attract = setInterval(() => {
-        if (document.hidden || running || intro.hidden || scrollY > 40) return;
-        const i = panels.findIndex(p => p.dataset.id === choice);
-        choose(panels[(i + 1) % panels.length].dataset.id, false, true);
-      }, 2400);
-    }, 4200);
-  }
-  for (const type of ['pointerdown', 'keydown', 'wheel']) addEventListener(type, rest, { passive: true });
-
   for (const panel of panels) {
     const id = panel.dataset.id;
-    panel.addEventListener('pointerenter', e => {
-      if (!stacked.matches && e.pointerType === 'mouse' && matchMedia('(hover:hover)').matches) choose(id);
+    panel.addEventListener('pointermove', e => {
+      if (e.movementX === 0 && e.movementY === 0) return;
+      if (choice !== id && !stacked.matches && e.pointerType === 'mouse' && matchMedia('(hover:hover)').matches) choose(id);
     });
     panel.addEventListener('focus', () => { if (panel.matches(':focus-visible')) choose(id); });
     panel.addEventListener('click', e => {
       const touch = e.pointerType === 'touch' || (e.detail > 0 && (stacked.matches || matchMedia('(hover:none)').matches));
-      const already = choice === id;
+      const already = tapped === id && choice === id;
+      tapped = touch ? id : null;
       choose(id);
       // On a phone the first tap picks, a second tap on the lit barber goes.
       if (!touch || already) enter(id);
     });
   }
   confirm.addEventListener('click', () => enter(choice));
-  one('.skip', intro).addEventListener('click', () => enter(null));
+  one('.skip', intro).addEventListener('click', () => {
+    enter(null);
+    const prices = one('#services');
+    prices.scrollIntoView({ behavior: 'instant' });
+    prices.focus({ preventScroll: true });
+  });
+  one('.place', intro).addEventListener('click', () => enter(null));
   jump.addEventListener('click', () => { if (running) finish(); });
   change?.addEventListener('click', backToSelect);
 
@@ -1371,7 +1439,7 @@ window.unionShots = {
       const next = number ? panels[number - 1] : panels[(i + direction + panels.length) % panels.length];
       choose(next.dataset.id);
       next.focus({ preventScroll: true });
-    } else if (e.key === 'Enter' && (!e.target.closest('button') || e.target.closest('.panel'))) {
+    } else if (e.key === 'Enter' && (!e.target.closest('button,a') || e.target.closest('.panel'))) {
       e.preventDefault();
       enter(choice);
     }
@@ -1389,7 +1457,7 @@ window.unionShots = {
     scene.inert = false;
     shop.inert = false;
     if (change) change.hidden = false;
-    window.scrollTo(0, 0);
+    window.scrollTo({ top: 0, behavior: 'instant' });
     heading?.focus({ preventScroll: true });
     running = false;
   }
@@ -1405,28 +1473,34 @@ window.unionShots = {
     }
     choose(choice, false, true);
     warm(choice);
-    waitForPlayer();
+    tapped = null;
+    if (change) change.hidden = true;
   }
   function backToSelect() {
     if (running) return;
     if (location.hash) { try { history.replaceState(null, '', location.pathname + location.search); } catch { /* file preview */ } }
     openSelect(false);
-    window.scrollTo(0, 0);
+    window.scrollTo({ top: 0, behavior: 'instant' });
     one('.panel[aria-pressed=true]', intro).focus({ preventScroll: true });
   }
 
   async function enter(id) {
     if (running || intro.hidden) return;
     running = true;
-    rest();
     clearTimeout(preloadTimer);
     const token = ++runNumber;
     storage.write('entered', id || 'none');
     if (id) storage.write('choice', id);
+    if (asked || location.hash === '#intro') {
+      try {
+        flags.delete('barber');
+        history.replaceState(null, '', location.pathname + (flags.size ? '?' + flags : ''));
+      } catch { /* file preview */ }
+    }
     site.setBarber(id);
     shop.inert = true;
     html.classList.add('entering');
-    window.scrollTo(0, 0);
+    window.scrollTo({ top: 0, behavior: 'instant' });
     intro.classList.add('running');
     scene.inert = true;
     const perform = id && !still && !reduce.matches;
@@ -1458,16 +1532,16 @@ window.unionShots = {
 
   // ---------- how the page opens ----------
   const check = flags.get('show');
-  if (check && cast[check]) {
+  if (valid(check)) {
     // Frozen frame for checking the entrance: ?show=jamel&at=4200
     intro.hidden = false;
     html.classList.remove('intro-first');
     intro.classList.add('screened', 'still');
     site.setBarber(check);
     show.still(intro, check, Number(flags.get('at')) || 0);
-  } else if (!asked && ((location.hash && location.hash !== '#intro') || entered)) {
+  } else if (location.hash ? location.hash !== '#intro' : !asked && entered) {
     html.classList.remove('intro-first');
-    site.setBarber(cast[entered] ? entered : null);
+    site.setBarber(asked || (valid(entered) ? entered : null));
     if (change) change.hidden = false;
   } else {
     openSelect(true);
